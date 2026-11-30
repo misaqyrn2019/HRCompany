@@ -1,0 +1,14 @@
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\bin\Release\net10.0\HRCompany.Domain.deps.json
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\bin\Release\net10.0\HRCompany.Domain.runtimeconfig.json
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\bin\Release\net10.0\HRCompany.Domain.dll
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\bin\Release\net10.0\HRCompany.Domain.pdb
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.csproj.AssemblyReference.cache
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.AssemblyInfoInputs.cache
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.AssemblyInfo.cs
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.csproj.CoreCompileInputs.cache
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.dll
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\refint\HRCompany.Domain.dll
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.pdb
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\HRCompany.Domain.genruntimeconfig.cache
+F:\HRCompany\HRCompany\Core\HRCompany.Domain\obj\Release\net10.0\ref\HRCompany.Domain.dll

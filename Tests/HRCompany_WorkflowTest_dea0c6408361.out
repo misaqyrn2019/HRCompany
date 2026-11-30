@@ -1,0 +1,139 @@
+info: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 6.0.36 initialized 'HRCompanyDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:6.0.36' with options: None
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (31ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261129000000_AddInOutTimeSourceAndPersonnelDateIndex'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE [InOutTime] ADD [Source] nvarchar(30) NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_InOutTime_IdPersonnel_DateTime] ON [InOutTime] ([IdPersonnel], [DateTime]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261129000000_AddInOutTimeSourceAndPersonnelDateIndex', N'6.0.36');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261129000100_AddPersonnelAdminRole'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE [Personnel] ADD [IsAdmin] bit NOT NULL DEFAULT CAST(0 AS bit);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261129000100_AddPersonnelAdminRole', N'6.0.36');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261129000200_SeedAdminUserRule'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF NOT EXISTS (SELECT 1 FROM [UserRule] WHERE [RuleName] = N'Admin') INSERT INTO [UserRule] ([RuleName]) VALUES (N'Admin');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261129000200_SeedAdminUserRule', N'6.0.36');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261129000300_SeedDefaultAccounts'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+DECLARE @AdminRuleId int = (SELECT TOP (1) [Id] FROM [UserRule] WHERE [RuleName] = N'Admin' ORDER BY [Id]);
+
+IF NOT EXISTS (SELECT 1 FROM [Personnel] WHERE [UserName] = N'admin.default')
+BEGIN
+    INSERT INTO [Personnel] ([Name], [Family], [UserName], [Password], [Enable], [IsAdmin], [IdUserRule], [CreatedAt])
+    VALUES (N'????', N'??????', N'admin.default', N'E97B1C97B427F6BF1FD11E5FF4CB78D2', 1, 1, @AdminRuleId, GETDATE());
+END;
+
+IF NOT EXISTS (SELECT 1 FROM [Personnel] WHERE [UserName] = N'staff.default')
+BEGIN
+    INSERT INTO [Personnel] ([Name], [Family], [UserName], [Password], [Enable], [IsAdmin], [CreatedAt])
+    VALUES (N'?????', N'???????', N'staff.default', N'F7E0EE3F06CC2F36BDF5D4716AEC33EB', 1, 0, GETDATE());
+END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261129000300_SeedDefaultAccounts', N'6.0.36');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261129110433_AddPersonnelWorkflow'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE [Personnel] ADD [ManagerId] int NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [LeavePolicies] (
+          [MonthStart] date NOT NULL,
+          [MonthlyLeaveMinutes] int NOT NULL,
+          [OvertimeLimitMinutes] int NOT NULL,
+          [FlexMinutes] int NOT NULL,
+          [DailyWorkMinutes] int NOT NULL,
+          [WednesdayWorkMinutes] int NOT NULL,
+          [MonthlyRegularMinutes] int NOT NULL,
+          CONSTRAINT [PK_LeavePolicies] PRIMARY KEY ([MonthStart])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [WorkflowRequests] (
+          [Id] int NOT NULL IDENTITY,
+          [PersonnelId] int NOT NULL,
+          [ManagerId] int NOT NULL,
+          [AdminReviewerId] int NULL,
+          [Kind] int NOT NULL,
+          [Status] int NOT NULL,
+          [WorkDate] date NOT NULL,
+          [StartAt] datetime2 NULL,
+          [EndAt] datetime2 NULL,
+          [Minutes] int NULL,
+          [Description] nvarchar(1000) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [ManagerReviewedAt] datetime2 NULL,
+          [AdminReviewedAt] datetime2 NULL,
+          [ManagerDescription] nvarchar(1000) NULL,
+          [AdminDescription] nvarchar(1000) NULL,
+          CONSTRAINT [PK_WorkflowRequests] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_WorkflowRequests_Personnel_AdminReviewerId] FOREIGN KEY ([AdminReviewerId]) REFERENCES [Personnel] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_WorkflowRequests_Personnel_ManagerId] FOREIGN KEY ([ManagerId]) REFERENCES [Personnel] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_WorkflowRequests_Personnel_PersonnelId] FOREIGN KEY ([PersonnelId]) REFERENCES [Personnel] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Personnel_ManagerId] ON [Personnel] ([ManagerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_WorkflowRequests_AdminReviewerId] ON [WorkflowRequests] ([AdminReviewerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_WorkflowRequests_ManagerId] ON [WorkflowRequests] ([ManagerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_WorkflowRequests_PersonnelId_Status] ON [WorkflowRequests] ([PersonnelId], [Status]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE [Personnel] ADD CONSTRAINT [FK_Personnel_Personnel_ManagerId] FOREIGN KEY ([ManagerId]) REFERENCES [Personnel] ([Id]) ON DELETE NO ACTION;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261129110433_AddPersonnelWorkflow', N'6.0.36');
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:53180
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: F:\HRCompany\HRCompany\API\HRCompany.API

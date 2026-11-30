@@ -1,0 +1,6 @@
+F:\HRCompany\HRCompany\API\HRCompany.API\wwwroot\index.html
+F:\HRCompany\HRCompany\API\HRCompany.API\wwwroot\assets\index-DoPxcInV.css
+F:\HRCompany\HRCompany\API\HRCompany.API\wwwroot\assets\index-ehy47uUD.js
+wwwroot\assets\index-DoPxcInV.css
+wwwroot\assets\index-ehy47uUD.js
+wwwroot\index.html

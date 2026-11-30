@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="15.1.0" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+		<PackageReference Include="MediatR" Version="13.1.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.36" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.9" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Core" Version="6.0.36" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.17.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.17.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\HRCompany.Domain\HRCompany.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="DTOs\UserRule\Validator\" />
+	  <Folder Include="Features\City\Handlers\Commands\" />
+	  <Folder Include="Features\City\Handlers\Queries\" />
+	  <Folder Include="Features\City\Requests\Commands\" />
+	  <Folder Include="Features\City\Requests\Queries\" />
+	  <Folder Include="Features\Group\Handlers\Commands\" />
+	  <Folder Include="Features\Group\Handlers\Queries\" />
+	  <Folder Include="Features\Group\Requests\Commands\" />
+	  <Folder Include="Features\Group\Requests\Queries\" />
+	  <Folder Include="Features\LeaveRequest\Handlers\Commands\" />
+	  <Folder Include="Features\LeaveRequest\Handlers\Queries\" />
+	  <Folder Include="Features\LeaveRequest\Requests\Commands\" />
+	  <Folder Include="Features\LeaveRequest\Requests\Queries\" />
+	  <Folder Include="Features\Personnel\Handlers\Commands\" />
+	  <Folder Include="Features\Personnel\Handlers\Queries\" />
+	  <Folder Include="Features\Personnel\Requests\Commands\" />
+	  <Folder Include="Features\Personnel\Requests\Queries\" />
+	  <Folder Include="Features\TokenService\Handlers\Commands\" />
+	  <Folder Include="Features\TokenService\Requests\Commands\" />
+	  <Folder Include="Features\TypeLeaveRequest\Handlers\Commands\" />
+	  <Folder Include="Features\TypeLeaveRequest\Handlers\Queries\" />
+	  <Folder Include="Features\TypeLeaveRequest\Requests\Commands\" />
+	  <Folder Include="Features\TypeLeaveRequest\Requests\Queries\" />
+	  <Folder Include="Features\Verify\Handlers\Commands\" />
+	  <Folder Include="Features\Verify\Handlers\Queries\" />
+	  <Folder Include="Features\Verify\Requests\Commands\" />
+	  <Folder Include="Features\Verify\Requests\Queries\" />
+	</ItemGroup>
+
+</Project>
